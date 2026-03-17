@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Reservation system for restaurant bookings
+model Reservation {
+  id          String   @id @default(cuid())
+  firstName   String
+  lastName    String
+  email       String
+  phone       String
+  date        String   // Format: YYYY-MM-DD
+  time        String   // Format: HH:MM
+  guests      Int      // Number of guests
+  occasion    String?  // Birthday, anniversary, business, etc.
+  allergies   String?  // Any food allergies or dietary restrictions
+  zone        String?  // smoking, non-smoking, terrace
+  specialRequests String? // Any special requests
+  status      String   @default("pending") // pending, confirmed, cancelled, completed
+  confirmationCode String @unique @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Contact form submissions
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Newsletter subscriptions
+model Newsletter {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
